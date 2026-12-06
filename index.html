@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Clicker</title>
+<style>
+body {
+  background: #10131c;
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+h1 { margin-top: 45px; }
+.panel {
+  background: #202635;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 35px;
+}
+button {
+  width: 100%;
+  padding: 18px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 14px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+#start { background: #16a05a; }
+#stop { background: #d83d48; }
+input { width: 100%; margin-top: 20px; }
+#status { color: #aaa; margin-top: 25px; }
+</style>
+</head>
+<body>
+<h1>Auto Clicker</h1>
+<div class="panel">
+  <h3>長押し時間</h3>
+  <input id="duration" type="range"
+  min="1" max="60" value="10">
+  <p><span id="value">10</span> 秒</p>
+  <button id="start">START</button>
+  <button id="stop">STOP</button>
+  <p id="status">停止中</p>
+</div>
+<script>
+let timer;
+const duration = document.getElementById("duration");
+duration.oninput = () => {
+  document.getElementById("value").textContent =
+    duration.value;
+};
+document.getElementById("start").onclick = () => {
+  clearTimeout(timer);
+  document.getElementById("status").textContent =
+    "長押しデモ実行中";
+  timer = setTimeout(() => {
+    document.getElementById("status").textContent =
+      "完了";
+  }, Number(duration.value) * 1000);
+};
+document.getElementById("stop").onclick = () => {
+  clearTimeout(timer);
+  document.getElementById("status").textContent =
+    "停止中";
+};
+</script>
+</body>
+</html>
